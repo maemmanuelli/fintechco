@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "mcp__fred",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git log *)",
+      "Bash(pip install -r requirements.txt)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "mcp__github__create_pull_request"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Bash(git push --force *)",
+      "Bash(git push origin main)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "WebFetch",
+      "mcp__github__merge_pull_request"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/block-secrets.sh" }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "mcp__.*",
+        "hooks": [
+          { "type": "command", "command": "jq -c '{ts: (now | todate), session: .session_id, tool: .tool_name, input: .tool_input}' >> \"$CLAUDE_PROJECT_DIR\"/.claude/audit/mcp-calls.jsonl" }
+        ]
+      }
+    ]
+  }
+}
