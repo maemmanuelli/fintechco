@@ -9,10 +9,10 @@ Data analysts in Credit Risk (PD models, IFRS 9 macro overlays), Fraud (transact
 - Never write FRED data to disk or commit it to git. Fetch it at runtime.
 - Every page shows per-series citations and this notice: "This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis."
 - Never use real customer data. Synthetic data only.
-- Never read .env or print secrets. Code reads keys from environment variables.
+- Never print secrets. FRED_API_KEY is provided by the Claude Code environment; code reads it with os.environ["FRED_API_KEY"].
 
 ## Engineering standards
-- Python 3.10+, Streamlit, pandas, plotly. Keep app.py under 250 lines.
+- Python 3.9, Streamlit, pandas, plotly. No 3.10+ syntax: use Optional[X] / Union[X, Y] instead of X | Y, and no match statements. Keep app.py under 250 lines.
 - Colorblind-safe palette. Units in every chart title.
 - Parameterised SQL only. No pickle, no eval.
 
